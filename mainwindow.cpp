@@ -200,7 +200,8 @@ void MainWindow::handleNewConnection()
 
         QString file = m_rootPath + (p[1] == "/" ? "/index.html" : p[1]);
         if (QFile::exists(file)) {
-            QFile f(file); f.open(QIODevice::ReadOnly);
+            QFile f(file);
+            if (!f.open(QIODevice::ReadOnly)) { s->close(); return; }
             QByteArray d = f.readAll();
             s->write("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: " + QByteArray::number(d.size()) + "\r\n\r\n");
             s->write(d);

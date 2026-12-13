@@ -2,7 +2,11 @@ QT       += core gui widgets network
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
-CONFIG += c++11 highdpi
+# Qt 6 requires C++17 as a minimum (c++11 is rejected by qmake6).
+lessThan(QT_MAJOR_VERSION, 6): CONFIG += c++11
+greaterEqual(QT_MAJOR_VERSION, 6): CONFIG += c++17
+
+CONFIG += highdpi
 
 DEFINES += QT_DEPRECATED_WARNINGS
 DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x050F00

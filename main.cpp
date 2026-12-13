@@ -3,9 +3,9 @@
 
 int main(int argc, char *argv[])
 {
-    QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
-    QApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
-
+    // Qt 6 always enables high-DPI scaling and high-DPI pixmaps, so the
+    // Qt5-era AA_EnableHighDpiScaling / AA_UseHighDpiPixmaps attributes
+    // are obsolete (and warn as deprecated).
     QApplication a(argc, argv);
     MainWindow w;
     w.show();
